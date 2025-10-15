@@ -86,3 +86,39 @@ void eliminarProducto(int id) {
     free(temp);
     printf("\n✅ Producto eliminado correctamente.\n");
 }
+
+// Listar inventario
+void listarInventario() {
+    if (inicio == NULL) {
+        printf("\n📦 Inventario vacío.\n");
+        return;
+    }
+    printf("\n📋 INVENTARIO:\n");
+    Producto *temp = inicio;
+    while (temp != NULL) {
+        printf("ID: %d | Nombre: %s | Stock: %d | Precio: %.2f\n", temp->id, temp->nombre, temp->stock, temp->precio);
+        temp = temp->siguiente;
+    }
+}
+
+// Validar número entero
+int leerEntero(const char *mensaje) {
+    int valor;
+    printf("%s", mensaje);
+    while (scanf("%d", &valor) != 1) {
+        while(getchar()!='\n'); // limpiar buffer
+        printf("⚠️ Entrada inválida. Intenta de nuevo: ");
+    }
+    return valor;
+}
+
+// Validar número flotante
+float leerFlotante(const char *mensaje) {
+    float valor;
+    printf("%s", mensaje);
+    while (scanf("%f", &valor) != 1) {
+        while(getchar()!='\n');
+        printf("⚠️ Entrada inválida. Intenta de nuevo: ");
+    }
+    return valor;
+}
