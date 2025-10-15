@@ -122,3 +122,83 @@ float leerFlotante(const char *mensaje) {
     }
     return valor;
 }
+// Menú
+void menu() {
+    int opcion;
+    do {
+        printf("\n========================\n");
+        printf("   🏪 MENU INVENTARIO   \n");
+        printf("========================\n");
+        printf("1. Insertar producto al inicio\n");
+        printf("2. Insertar producto al final\n");
+        printf("3. Buscar producto por ID\n");
+        printf("4. Actualizar stock por ID\n");
+        printf("5. Eliminar producto por ID\n");
+        printf("6. Listar inventario\n");
+        printf("0. Salir\n");
+        opcion = leerEntero("Selecciona una opción: ");
+
+        int id, stock;
+        float precio;
+        char nombre[50];
+        Producto *p;
+
+        switch (opcion) {
+            case 1:
+                id = leerEntero("ID: ");
+                printf("Nombre: ");
+                scanf(" %[^\n]", nombre);
+                stock = leerEntero("Stock: ");
+                precio = leerFlotante("Precio: ");
+                insertarInicio(id, nombre, stock, precio);
+                break;
+
+            case 2:
+                id = leerEntero("ID: ");
+                printf("Nombre: ");
+                scanf(" %[^\n]", nombre);
+                stock = leerEntero("Stock: ");
+                precio = leerFlotante("Precio: ");
+                insertarFinal(id, nombre, stock, precio);
+                break;
+
+            case 3:
+                id = leerEntero("ID a buscar: ");
+                p = buscarProducto(id);
+                if (p != NULL) {
+                    printf("\n✅ Producto encontrado:\n");
+                    printf("ID: %d | Nombre: %s | Stock: %d | Precio: %.2f\n", p->id, p->nombre, p->stock, p->precio);
+                } else {
+                    printf("\n❌ No se encontró el producto.\n");
+                }
+                break;
+
+            case 4:
+                id = leerEntero("ID a actualizar: ");
+                stock = leerEntero("Nuevo stock: ");
+                actualizarStock(id, stock);
+                break;
+
+            case 5:
+                id = leerEntero("ID a eliminar: ");
+                eliminarProducto(id);
+                break;
+
+            case 6:
+                listarInventario();
+                break;
+
+            case 0:
+                printf("\n👋 Saliendo del programa...\n");
+                break;
+
+            default:
+                printf("\n⚠️ Opción no válida.\n");
+        }
+    } while (opcion != 0);
+}
+
+int main() {
+    menu();
+    return 0;
+}
