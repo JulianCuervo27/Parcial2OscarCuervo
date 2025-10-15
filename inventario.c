@@ -44,3 +44,45 @@ void insertarFinal(int id, const char nombre[], int stock, float precio) {
     }
     printf("\n✅ Producto insertado al final.\n");
 }
+
+// Buscar por ID
+Producto* buscarProducto(int id) {
+    Producto *temp = inicio;
+    while (temp != NULL) {
+        if (temp->id == id)
+            return temp;
+        temp = temp->siguiente;
+    }
+    return NULL;
+}
+
+// Actualizar stock
+void actualizarStock(int id, int nuevoStock) {
+    Producto *p = buscarProducto(id);
+    if (p != NULL) {
+        p->stock = nuevoStock;
+        printf("\n✅ Stock actualizado correctamente.\n");
+    } else {
+        printf("\n❌ Producto no encontrado.\n");
+    }
+}
+
+// Eliminar producto
+void eliminarProducto(int id) {
+    Producto *temp = inicio, *anterior = NULL;
+    while (temp != NULL && temp->id != id) {
+        anterior = temp;
+        temp = temp->siguiente;
+    }
+    if (temp == NULL) {
+        printf("\n❌ Producto no encontrado.\n");
+        return;
+    }
+    if (anterior == NULL) { // era el primero
+        inicio = temp->siguiente;
+    } else {
+        anterior->siguiente = temp->siguiente;
+    }
+    free(temp);
+    printf("\n✅ Producto eliminado correctamente.\n");
+}
